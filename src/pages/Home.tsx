@@ -61,7 +61,7 @@ const Home = () => {
 
   const testimonials = [
     {
-      name: "Sarah Johnson",
+      name: "Sarah Larrisson",
       role: "Homeowner",
       content: "Exceptional service! They fixed our AC unit quickly and professionally. Highly recommend ITA for any HVAC needs.",
       rating: 5
