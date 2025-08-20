@@ -1,0 +1,582 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system for ITA Air Conditioning & Heating
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 220 15% 25%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 25%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 25%;
+
+    --primary: 207 82% 43%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 220 15% 25%;
+
+    --muted: 220 13% 95%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 220 13% 95%;
+    --accent-foreground: 220 15% 25%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 207 82% 43%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+    
+    /* HVAC color palette */
+    --hvac-blue: 207 82% 43%;
+    --hvac-blue-dark: 207 82% 35%;
+    --hvac-blue-light: 207 82% 65%;
+    --hvac-grey: 220 9% 46%;
+    --hvac-grey-light: 220 13% 95%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--hvac-blue)), hsl(var(--hvac-blue-dark)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--hvac-blue) / 0.9), hsl(var(--hvac-blue-dark) / 0.9));
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px hsl(var(--hvac-blue) / 0.1);
+    --shadow-hover: 0 8px 30px hsl(var(--hvac-blue) / 0.2);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    --background: 220 15% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 15% 10%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 15% 10%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 207 82% 55%;
+    --primary-foreground: 220 15% 8%;
+
+    --secondary: 220 15% 15%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 220 15% 15%;
+    --muted-foreground: 220 9% 65%;
+
+    --accent: 220 15% 15%;
+    --accent-foreground: 0 0% 95%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 15% 15%;
+    --input: 220 15% 15%;
+    --ring: 207 82% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Animated Button */
+  .animated-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 16px 36px;
+    border: 4px solid;
+    border-color: transparent;
+    font-size: 16px;
+    background-color: inherit;
+    border-radius: 100px;
+    font-weight: 600;
+    color: hsl(var(--hvac-blue));
+    box-shadow: 0 0 0 2px hsl(var(--hvac-blue));
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .animated-button svg {
+    position: absolute;
+    width: 24px;
+    fill: hsl(var(--hvac-blue));
+    z-index: 9;
+    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .animated-button .arr-1 {
+    right: 16px;
+  }
+
+  .animated-button .arr-2 {
+    left: -25%;
+  }
+
+  .animated-button .circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    background-color: hsl(var(--hvac-blue));
+    border-radius: 50%;
+    opacity: 0;
+    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .animated-button .text {
+    position: relative;
+    z-index: 1;
+    transform: translateX(-12px);
+    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .animated-button:hover {
+    box-shadow: 0 0 0 12px transparent;
+    color: #ffffff;
+    border-radius: 12px;
+  }
+
+  .animated-button:hover .arr-1 {
+    right: -25%;
+  }
+
+  .animated-button:hover .arr-2 {
+    left: 16px;
+  }
+
+  .animated-button:hover .text {
+    transform: translateX(12px);
+  }
+
+  .animated-button:hover svg {
+    fill: #ffffff;
+  }
+
+  .animated-button:active {
+    scale: 0.95;
+    box-shadow: 0 0 0 4px hsl(var(--hvac-blue));
+  }
+
+  .animated-button:hover .circle {
+    width: 220px;
+    height: 220px;
+    opacity: 1;
+  }
+
+  /* Legacy button variants for backwards compatibility */
+  .btn-hvac-primary {
+    @apply animated-button;
+  }
+  
+  .btn-hvac-outline {
+    @apply animated-button;
+  }
+
+  /* Gradient Free Quote Button */
+  .gradient-button {
+    align-items: center;
+    background-image: linear-gradient(144deg, #b3e5fc, #81d4fa 50%, #4fc3f7);
+    border: 0;
+    border-radius: 8px;
+    box-shadow: rgba(79, 195, 247, 0.3) 0 15px 30px -5px;
+    box-sizing: border-box;
+    display: flex;
+    font-size: 18px;
+    font-weight: 700;
+    justify-content: center;
+    line-height: 1em;
+    max-width: 100%;
+    min-width: 140px;
+    padding: 3px;
+    text-decoration: none;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .gradient-button:active,
+  .gradient-button:hover {
+    outline: 0;
+  }
+
+  .gradient-button span {
+    background-color: #ffffff;
+    color: #2196f3; /* blue text */
+    padding: 16px 24px;
+    border-radius: 6px;
+    width: 100%;
+    height: 100%;
+    transition: 300ms;
+  }
+
+  .gradient-button:hover span {
+    background: none;
+    color: #ffffff; /* turns white on hover */
+  }
+
+  .gradient-button:active {
+    transform: scale(0.9);
+  }
+
+  /* Always-hovered animated button */
+  .animated-button-hovered {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 16px 36px;
+    border: 4px solid;
+    border-color: transparent;
+    font-size: 16px;
+    background-color: inherit;
+    border-radius: 12px;
+    font-weight: 600;
+    color: #ffffff;
+    box-shadow: 0 0 0 12px transparent;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .animated-button-hovered svg {
+    position: absolute;
+    width: 24px;
+    fill: #ffffff;
+    z-index: 9;
+    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .animated-button-hovered .arr-1 {
+    right: -25%;
+  }
+
+  .animated-button-hovered .arr-2 {
+    left: 16px;
+  }
+
+  .animated-button-hovered .circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 220px;
+    height: 220px;
+    background-color: hsl(var(--hvac-blue));
+    border-radius: 50%;
+    opacity: 1;
+    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .animated-button-hovered .text {
+    position: relative;
+    z-index: 1;
+    transform: translateX(12px);
+    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .animated-button-hovered:hover {
+    transform: scale(1.05);
+  }
+  
+  /* White background button variant - no hover color change */
+  .animated-button.bg-white:hover {
+    color: hsl(var(--hvac-blue));
+    background-color: white;
+  }
+
+  .animated-button.bg-white:hover svg {
+    fill: hsl(var(--hvac-blue));
+  }
+
+  .animated-button.bg-white:hover .circle {
+    background-color: white;
+  }
+  
+  /* Override for buttons without bg-white class to maintain proper hover */
+  .animated-button:not(.bg-white):hover {
+    color: #ffffff;
+    box-shadow: 0 0 0 12px transparent;
+    border-radius: 12px;
+  }
+
+  .animated-button:not(.bg-white):hover svg {
+    fill: #ffffff;
+  }
+
+  .animated-button:not(.bg-white):hover .circle {
+    background-color: hsl(var(--hvac-blue));
+    width: 220px;
+    height: 220px;
+    opacity: 1;
+  }
+  
+  /* Contact section buttons - reduced width with spacing */
+  #contact .animated-button {
+    max-width: 350px;
+    margin: 0 auto 16px auto;
+    padding: 18px 40px;
+    font-size: 17px;
+  }
+  
+  /* Services Carousel */
+  .services-carousel-container {
+    overflow: hidden;
+    width: 100%;
+    position: relative;
+  }
+  
+  .services-carousel {
+    display: flex;
+    gap: 2rem;
+    animation: scrollLeft 80s linear infinite;
+    width: calc(10 * (320px + 2rem)); /* Total width for 10 cards */
+  }
+  
+  .service-card-carousel {
+    flex-shrink: 0;
+    width: 320px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s ease;
+  }
+  
+  .service-card-carousel:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+  }
+  
+  /* Staggered positioning for visual variety */
+  .service-card-stagger-1 {
+    margin-top: 0;
+  }
+  
+  .service-card-stagger-2 {
+    margin-top: 2rem;
+  }
+  
+  .service-card-stagger-3 {
+    margin-top: 1rem;
+  }
+  
+  /* Pause animation on hover for better UX */
+  .services-carousel:hover {
+    animation-play-state: paused;
+  }
+  
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+  
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .service-card-carousel {
+      width: 280px;
+    }
+    
+    .services-carousel {
+      gap: 1.5rem;
+      animation-duration: 100s;
+    }
+    
+    .service-card-stagger-2 {
+      margin-top: 1.5rem;
+    }
+    
+    .service-card-stagger-3 {
+      margin-top: 0.75rem;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .service-card-carousel {
+      width: 260px;
+    }
+    
+    .services-carousel {
+      gap: 1rem;
+      animation-duration: 120s;
+    }
+    
+    .service-card-stagger-2 {
+      margin-top: 1rem;
+    }
+    
+    .service-card-stagger-3 {
+      margin-top: 0.5rem;
+    }
+  }
+  
+  /* Gradient background for scroll to top button */
+  .gradient-bg {
+    background: linear-gradient(135deg, hsl(var(--hvac-blue)), hsl(var(--hvac-blue-dark)));
+  }
+
+  .animated-button-hovered:active {
+    scale: 0.95;
+    box-shadow: 0 0 0 4px hsl(var(--hvac-blue));
+  }
+  
+  /* Navbar hover animation */
+  .nav-link {
+    position: relative;
+    color: inherit;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+  }
+
+  .nav-link::before,
+  .nav-link::after {
+    content: '';
+    width: 0%;
+    height: 2px;
+    background: currentColor;
+    display: block;
+    transition: 0.5s ease;
+  }
+
+  .nav-link::before {
+    margin-left: auto;
+  }
+
+  .nav-link:hover::after,
+  .nav-link:hover::before {
+    width: 100%;
+  }
+  
+  /* Animation utilities */
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+  
+  .fade-in-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    animation: fadeInLeft 0.6s ease-out forwards;
+  }
+  
+  .fade-in-right {
+    opacity: 0;
+    transform: translateX(30px);
+    animation: fadeInRight 0.6s ease-out forwards;
+  }
+  
+  /* Hero section */
+  .hero-bg {
+    background: linear-gradient(135deg, hsl(var(--hvac-blue) / 0.9), hsl(var(--hvac-blue-dark) / 0.9));
+  }
+  
+  /* Service cards */
+  .service-card {
+    @apply bg-white rounded-xl p-6 shadow-[var(--shadow-soft)] 
+           hover:shadow-[var(--shadow-hover)] transform hover:-translate-y-2 
+           transition-all duration-300 border border-border;
+  }
+  
+  /* Testimonial cards */
+  .testimonial-card {
+    @apply bg-white rounded-xl p-6 shadow-[var(--shadow-soft)] 
+           border-l-4 border-[hsl(var(--hvac-blue))] hover:shadow-[var(--shadow-hover)]
+           transition-shadow duration-300;
+  }
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Testimonials scroll animation */
+.animate-scroll-right {
+  animation: scrollRight 60s linear infinite;
+}
+
+@keyframes scrollRight {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
